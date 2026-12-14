@@ -84,6 +84,7 @@ class XMLReader extends \XMLReader
      * @return bool TRUE on success or FALSE on failure
      * @throws \Box\Spout\Reader\Exception\XMLProcessingException If an error/warning occurred
      */
+    #[\ReturnTypeWillChange]
     public function read()
     {
         $this->useXMLInternalErrors();
@@ -120,6 +121,7 @@ class XMLReader extends \XMLReader
      * @return bool TRUE on success or FALSE on failure
      * @throws \Box\Spout\Reader\Exception\XMLProcessingException If an error/warning occurred
      */
+    #[\ReturnTypeWillChange]
     public function next($localName = null)
     {
         $this->useXMLInternalErrors();

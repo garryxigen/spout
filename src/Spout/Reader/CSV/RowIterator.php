@@ -78,6 +78,7 @@ class RowIterator implements IteratorInterface
      *
      * @return void
      */
+    #[\ReturnTypeWillChange]
     public function rewind()
     {
         $this->rewindAndSkipBom();
@@ -108,6 +109,7 @@ class RowIterator implements IteratorInterface
      *
      * @return bool
      */
+    #[\ReturnTypeWillChange]
     public function valid()
     {
         return ($this->filePointer && !$this->hasReachedEndOfFile);
@@ -120,6 +122,7 @@ class RowIterator implements IteratorInterface
      * @return void
      * @throws \Box\Spout\Common\Exception\EncodingConversionException If unable to convert data to UTF-8
      */
+    #[\ReturnTypeWillChange]
     public function next()
     {
         $this->hasReachedEndOfFile = $this->globalFunctionsHelper->feof($this->filePointer);
@@ -141,7 +144,7 @@ class RowIterator implements IteratorInterface
 
         if ($rowData !== false) {
             // str_replace will replace NULL values by empty strings
-            $this->rowDataBuffer = str_replace(null, null, $rowData);
+            $this->rowDataBuffer = str_replace('', '', $rowData);
             $this->numReadRows++;
         } else {
             // If we reach this point, it means end of file was reached.
@@ -232,6 +235,7 @@ class RowIterator implements IteratorInterface
      *
      * @return array|null
      */
+    #[\ReturnTypeWillChange]
     public function current()
     {
         return $this->rowDataBuffer;
@@ -243,6 +247,7 @@ class RowIterator implements IteratorInterface
      *
      * @return int
      */
+    #[\ReturnTypeWillChange]
     public function key()
     {
         return $this->numReadRows;

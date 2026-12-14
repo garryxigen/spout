@@ -36,6 +36,10 @@ trait Singleton
      */
     protected function init() {}
 
-    final private function __wakeup() {}
-    final private function __clone() {}
+    public function __wakeup()
+    {
+        throw new \LogicException('Cannot unserialize a singleton.');
+    }
+
+    private function __clone() {}
 }

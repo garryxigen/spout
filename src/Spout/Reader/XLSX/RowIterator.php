@@ -124,6 +124,7 @@ class RowIterator implements IteratorInterface
      * @return void
      * @throws \Box\Spout\Common\Exception\IOException If the sheet data XML cannot be read
      */
+    #[\ReturnTypeWillChange]
     public function rewind()
     {
         $this->xmlReader->close();
@@ -148,6 +149,7 @@ class RowIterator implements IteratorInterface
      *
      * @return bool
      */
+    #[\ReturnTypeWillChange]
     public function valid()
     {
         return (!$this->hasReachedEndOfFile);
@@ -161,6 +163,7 @@ class RowIterator implements IteratorInterface
      * @throws \Box\Spout\Reader\Exception\SharedStringNotFoundException If a shared string was not found
      * @throws \Box\Spout\Common\Exception\IOException If unable to read the sheet data XML
      */
+    #[\ReturnTypeWillChange]
     public function next()
     {
         $this->nextRowIndexToBeProcessed++;
@@ -357,6 +360,7 @@ class RowIterator implements IteratorInterface
      *
      * @return array|null
      */
+    #[\ReturnTypeWillChange]
     public function current()
     {
         $rowDataForRowToBeProcessed = $this->rowDataBuffer;
@@ -382,6 +386,7 @@ class RowIterator implements IteratorInterface
      *
      * @return int
      */
+    #[\ReturnTypeWillChange]
     public function key()
     {
         // TODO: This should return $this->nextRowIndexToBeProcessed
